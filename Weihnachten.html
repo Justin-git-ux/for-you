@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frohe Weihnachten, Lilly</title>
+<meta name="claude:search" content="Ein interaktives Weihnachtsgeschenk als Webseite: Ein Tannenbaum aus Kugeln, die man antippt, um liebevolle Botschaften, Erinnerungen und Gutscheine aufzudecken. Sind alle Kugeln entzündet, leuchtet der Stern und ein Liebesbrief öffnet sich. Sanfter Schneefall auf tannengrünem Hintergrund, ähnlich einem digitalen Adventskalender.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Karla:wght@400;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3EEE4;--ink:#173B2F;--soft:#4F6B5F;--gold:#C98A1E;--berry:#A8323E;--card:#FFFDF8;--snow:#B9C7C0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10261E;--ink:#FBF7F0;--soft:#A9BFB4;--gold:#E8B04B;--berry:#D9586A;--card:#1B3A2E;--snow:#FFFFFF;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10261E;--ink:#FBF7F0;--soft:#A9BFB4;--gold:#E8B04B;--berry:#D9586A;--card:#1B3A2E;--snow:#FFFFFF;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Karla,system-ui,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:34rem;margin:0 auto;padding:2.5rem 1.25rem 4rem;text-align:center}
+h1{font:700 clamp(2.2rem,8vw,3.4rem)/1.05 Fraunces,Georgia,serif;margin:0 0 .6rem;letter-spacing:-.01em}
+.sub{color:var(--soft);margin:0 0 2rem}
+.tree{display:flex;flex-direction:column;align-items:center;gap:.9rem}
+.row{display:flex;gap:1rem;justify-content:center}
+.star{font-size:2.6rem;line-height:1;background:none;border:0;cursor:default;filter:grayscale(1) opacity(.35);transition:filter .8s,transform .8s;padding:0}
+.star.on{filter:none;cursor:pointer;transform:scale(1.15);animation:glow 2s ease-in-out infinite alternate}
+@keyframes glow{to{transform:scale(1.25) rotate(8deg)}}
+.orn{width:3.3rem;height:3.3rem;border-radius:50%;border:2px solid var(--soft);background:transparent;cursor:pointer;font-size:1.4rem;color:var(--soft);transition:background .4s,box-shadow .4s,border-color .4s}
+.orn:hover{border-color:var(--gold)}
+.orn.lit{background:radial-gradient(circle at 35% 30%,#fff8 0 15%,transparent 16%),var(--c);border-color:var(--c);box-shadow:0 0 18px var(--c);color:transparent}
+.trunk{width:2.4rem;height:1.6rem;background:var(--soft);border-radius:4px;opacity:.6}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hint{color:var(--soft);font-size:.95rem;margin-top:1.4rem;min-height:1.6em}
+.veil{position:fixed;inset:0;z-index:5;background:#0008;display:none;align-items:center;justify-content:center;padding:1.25rem}
+.veil.open{display:flex}
+.note{background:var(--card);color:var(--ink);max-width:28rem;width:100%;border-radius:18px;padding:2rem 1.6rem 1.4rem;text-align:left;border-top:6px solid var(--berry);animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.note h2{font:700 1.6rem/1.2 Fraunces,Georgia,serif;margin:0 0 .8rem}
+.note p{margin:0 0 1rem;white-space:pre-line;font-family:Fraunces,Georgia,serif;line-height:1.7}
+.close{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:.6rem 1.3rem;font:600 1rem Karla,sans-serif;cursor:pointer}
+.intro{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;padding:1.5rem;text-align:center;background:radial-gradient(circle at 50% 40%,#C2455A,#7E1F31);color:#FFF6EE;transition:opacity .9s,transform .9s}
+.intro.gone{opacity:0;transform:scale(1.08);pointer-events:none}
+.intro .gift{background:none;border:0;cursor:pointer;font-size:5.5rem;line-height:1;animation:hop 1.8s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-14px) rotate(-5deg)}60%{transform:translateY(-14px) rotate(5deg)}}
+.intro h1{font:700 clamp(2.6rem,11vw,4.4rem)/1.05 Caveat,cursive;margin:.8rem 0 0}
+.intro .name{font:700 clamp(3.4rem,15vw,6rem)/1 Caveat,cursive;color:#FFD98A;margin:0}
+.intro .date{font:600 1.05rem Karla,sans-serif;letter-spacing:.08em;opacity:.85;margin:.6rem 0 1.4rem}
+.intro .go{background:#FFF6EE;color:#7E1F31;border:0;border-radius:999px;padding:.75rem 1.6rem;font:700 1.35rem Caveat,cursive;cursor:pointer}
+.art{display:none;text-align:center;margin:-.6rem 0 .6rem}
+.art svg{width:8.5rem;height:auto}
+.note.coupon{border:2.5px dashed var(--berry);border-top-width:6px;border-top-style:solid}
+.note.coupon h2{text-align:center}
+.music{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:7;background:var(--card);color:var(--ink);border:2px solid var(--soft);border-radius:999px;padding:.45rem 1rem;font:700 1.15rem Caveat,cursive;cursor:pointer;display:none}
+.music.show{display:block}
+.lveil{position:fixed;inset:0;z-index:6;background:#000a;display:none;align-items:center;justify-content:center;padding:1.25rem;overflow-y:auto}
+.lveil.open{display:flex}
+.env{background:none;border:0;cursor:pointer;font:500 1.6rem Caveat,cursive;color:#FBF7F0;display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.env span{font-size:6rem;line-height:1;animation:wig 1.6s ease-in-out infinite}
+@keyframes wig{50%{transform:rotate(-6deg) scale(1.05)}}
+.paper{display:none;position:relative;max-width:30rem;width:100%;margin:auto;padding:2.2rem 1.8rem 1.6rem 3rem;color:#2A2A3A;border-radius:4px;transform:rotate(-1deg);box-shadow:0 12px 40px #0007;background:linear-gradient(90deg,transparent 2.2rem,#e8a3a3 2.2rem 2.3rem,transparent 2.3rem),repeating-linear-gradient(#FFFDF6 0 2.15rem,#cfdbe8 2.15rem 2.2rem);animation:rise .9s ease-out}
+@keyframes rise{from{transform:translateY(60px) rotate(-1deg);opacity:0}}
+.paper.open{display:block}
+.heart{position:absolute;width:4.2rem;pointer-events:none;overflow:visible}
+.heart path{fill:none;stroke:#C8354B;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:300;stroke-dashoffset:300}
+.paper.open .heart path{animation:draw 1.4s ease-out forwards}
+.paper.open .heart path+path{animation-delay:.5s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.h1{left:-2.4rem;top:1.4rem;transform:rotate(-14deg)}
+.h2{right:-2.2rem;top:42%;transform:rotate(12deg);width:3.4rem}
+.h3{left:-1.8rem;bottom:2.2rem;transform:rotate(8deg);width:2.8rem}
+.h4{right:-1.9rem;top:.4rem;transform:rotate(-8deg);width:2.6rem}
+.h5{right:-2.4rem;bottom:1rem;transform:rotate(16deg)}
+.hand{font:500 1.55rem/2.2rem Caveat,'Segoe Print','Bradley Hand',cursive;white-space:pre-line;margin:0;min-height:8rem}
+.hand .cur{display:inline-block;width:2px;height:1.3rem;background:#2A2A3A;margin-left:2px;animation:bl .8s steps(1) infinite;vertical-align:middle}
+@keyframes bl{50%{opacity:0}}
+.lclose{display:block;margin:1.2rem 0 0 auto;background:none;border:0;font:700 1.3rem Caveat,cursive;color:#A8323E;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="intro" id="intro">
+  <button class="gift" id="gift" aria-label="Geschenk öffnen">🎁</button>
+  <h1>Frohe Weihnachten</h1>
+  <p class="name">Lilly ❤️</p>
+  <p class="date">24.12.2026</p>
+  <button class="go" id="go">Geschenk öffnen</button>
+</div>
+<button class="music" id="music" aria-pressed="true">♫ Musik aus</button>
+<main>
+  <h1 id="title">Frohe Weihnachten</h1>
+  <p class="sub">Unter jeder Kugel wartet etwas für dich. Tipp sie an, um den Baum zu schmücken.</p>
+  <div class="tree" id="tree">
+    <button class="star" id="star" aria-label="Stern – leuchtet, wenn alle Kugeln an sind" disabled>⭐</button>
+  </div>
+  <p class="hint" id="hint" aria-live="polite"></p>
+</main>
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="nt">
+  <div class="note"><div class="art" id="ng" aria-hidden="true"></div><h2 id="nt"></h2><p id="nb"></p><button class="close" id="close">Schließen</button></div>
+</div>
+<div class="lveil" id="lveil" role="dialog" aria-modal="true" aria-label="Liebesbrief">
+  <button class="env" id="env"><span aria-hidden="true">💌</span>Für dich – tipp mich an</button>
+  <div class="paper" id="paper"><p class="hand" id="hand"></p><button class="lclose" id="lclose">schließen ✕</button></div>
+</div>
+<script>
+// ✏️ Hier personalisieren:
+const NAME = "Lilly";
+const VON = "Justin";
+const KUGELN = [
+  ["Was ich an dir liebe", "Dein Lachen, wenn du über deine eigenen Witze lachen musst, bevor du sie fertig erzählt hast."],
+  ["Unser Anfang", "Der 10.10.2026. Im Kalender ein ganz normaler Tag – für mich der Tag, an dem alles angefangen hat."],
+  ["Gutschein", "Ein Überraschungs-Date, das ich komplett plane. Du musst nur Ja sagen und dich überraschen lassen.", "date"],
+  ["Was ich an dir liebe", "Wie du für andere da bist, ohne es an die große Glocke zu hängen."],
+  ["Gutschein", "Ein Filmabend, an dem du den Film nicht aussuchen musst. Ich kümmere mich um alles – Film, Popcorn und Kuscheldecke.", "film"],
+  ["Ein kleines Geständnis", "Ich lese manchmal unsere alten Nachrichten nochmal, einfach weil sie mich zum Lächeln bringen."],
+  ["Unser nächstes Abenteuer", "2027 fahren wir zusammen irgendwohin, wo wir beide noch nie waren."],
+  ["Gutschein", "Eine Massage – ohne zeitliches Limit.", "massage"],
+  ["Was ich an dir liebe", "Dass sich ganz normale Tage mit dir wie etwas Besonderes anfühlen."],
+  ["Ein Wunsch", "Dass das hier unser erstes von ganz vielen Weihnachten zusammen ist."]
+];
+const BRIEF = `Liebe Lilly,
+
+heute ist unser erstes Weihnachten zusammen. Seit dem 10.10. sind genau 75 Tage vergangen, und trotzdem fühlt es sich an, als würde ich dich schon viel länger kennen. Vielleicht, weil sich mit dir so vieles sofort richtig angefühlt hat.
+
+Ich habe lange überlegt, was ich dir schenken soll. Am Ende wollte ich dir aber auch etwas geben, das man nicht kaufen kann: ein kleines Stück von dem, was in mir vorgeht, wenn ich an dich denke. Und das tue ich ziemlich oft.
+
+Bevor du in mein Leben gekommen bist, war alles irgendwie in Ordnung. Aber mit dir ist es so viel mehr. Ich freue mich auf ganz normale Tage, einfach weil du darin vorkommst. Ich ertappe mich ständig dabei, wie ich bei einem Lied, einem Ort oder einem dummen Witz denke: „Das muss ich Lilly erzählen.“ Du bist der Mensch geworden, der mir mehr bedeutet als alles andere und mit dem ich alles teilen will.
+
+Ich liebe, wie du lachst. Ich liebe, wie du mich ansiehst, wenn du denkst, ich merke es nicht. Und ich liebe, dass ich bei dir einfach ich sein kann, ohne mich verstellen zu müssen. Bei dir fühle ich mich zu Hause.
+
+Wir stehen noch ganz am Anfang, und genau das finde ich so schön. Vor uns liegen so viele erste Male: unser erstes Silvester in ein paar Tagen, der erste gemeinsame Sommer, der erste Urlaub, unzählige Abende, an denen wir über alles und nichts reden. Ich will sie alle mit dir erleben.
+
+Ich kann dir nicht versprechen, dass immer alles perfekt sein wird. Aber ich verspreche dir, dass ich jeden Tag für dich da sein will. Dass ich dir zuhöre, dich zum Lachen bringe, dich festhalte, wenn es dir nicht gut geht, und mich mit dir freue, wenn es dir gut geht.
+
+Danke, dass du mich ausgesucht hast. Danke für jede Nachricht, jede Umarmung und jedes „Gute Nacht“. Du hast dieses Jahr zu etwas ganz Besonderem gemacht, und ich kann es kaum erwarten zu sehen, was das nächste mit uns vorhat.
+
+PS: Grüss deine Familie Ganz Lieb von mir ;)
+
+Frohe Weihnachten, meine kleine Lilly.
+Ich liebe dich.
+
+Dein Justin ❤️`;
+
+// Musik: „Stille Nacht“ (1818) als Spieluhr
+const F={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,C3:130.81,G2:98,F2:87.31};
+const MEL="G4 3 A4 1 G4 2 E4 6 G4 3 A4 1 G4 2 E4 6 D5 4 D5 2 B4 6 C5 4 C5 2 G4 6 A4 4 A4 2 C5 3 B4 1 A4 2 G4 3 A4 1 G4 2 E4 6 A4 4 A4 2 C5 3 B4 1 A4 2 G4 3 A4 1 G4 2 E4 6 D5 4 D5 2 F5 3 D5 1 B4 2 C5 6 E5 6 C5 3 G4 1 E4 2 G4 3 F4 1 D4 2 C4 12".split(" ");
+const BASS="C3 C3 C3 C3 G2 G2 C3 C3 F2 F2 C3 C3 F2 F2 C3 C3 G2 G2 C3 C3 C3 G2 C3 C3".split(" ");
+const E8=.32;let ac,master,musicOn=true,loopT;
+function bell(f,t,d,v){[[1,v],[2,v*.25],[3,v*.08]].forEach(([m,g])=>{const o=ac.createOscillator(),e=ac.createGain();o.type="sine";o.frequency.value=f*m;
+  e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g,t+.012);e.gain.exponentialRampToValueAtTime(.0008,t+d+1.4);
+  o.connect(e).connect(master);o.start(t);o.stop(t+d+1.5)})}
+function song(){let t=ac.currentTime+.2,s=t;
+  for(let k=0;k<MEL.length;k+=2){const d=+MEL[k+1]*E8;bell(F[MEL[k]],t,d,.16);t+=d}
+  BASS.forEach((b,k)=>bell(F[b],s+k*6*E8,6*E8,.09));
+  loopT=setTimeout(song,(t-ac.currentTime+2.5)*1000)}
+const mbtn=document.getElementById("music");
+function startMusic(){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.6;master.connect(ac.destination);song();mbtn.classList.add("show")}catch(e){}}
+mbtn.onclick=()=>{musicOn=!musicOn;musicOn?ac.resume():ac.suspend();mbtn.textContent=musicOn?"♫ Musik aus":"♫ Musik an";mbtn.setAttribute("aria-pressed",musicOn)};
+const intro=document.getElementById("intro");
+function openIntro(){if(!ac)startMusic();intro.classList.add("gone");setTimeout(()=>intro.remove(),900)}
+document.getElementById("gift").onclick=openIntro;document.getElementById("go").onclick=openIntro;
+const colors=["#A8323E","#C98A1E","#3E7CB1","#8E5AA8","#D06B2C"];
+document.getElementById("title").textContent=`Frohe Weihnachten, ${NAME}`;
+const tree=document.getElementById("tree"),star=document.getElementById("star"),hint=document.getElementById("hint");
+const veil=document.getElementById("veil"),nt=document.getElementById("nt"),nb=document.getElementById("nb");
+let lit=new Set(),i=0,last=null;
+[1,2,3,4].forEach(n=>{const r=document.createElement("div");r.className="row";
+  for(let k=0;k<n&&i<KUGELN.length;k++,i++){const idx=i,b=document.createElement("button");
+    b.className="orn";b.textContent="?";b.style.setProperty("--c",colors[idx%colors.length]);
+    b.setAttribute("aria-label",`Kugel ${idx+1} öffnen`);
+    b.onclick=()=>{last=b;b.classList.add("lit");lit.add(idx);show(...KUGELN[idx]);update()};
+    r.appendChild(b)}
+  tree.appendChild(r)});
+const t=document.createElement("div");t.className="trunk";tree.appendChild(t);
+function update(){const left=KUGELN.length-lit.size;
+  hint.textContent=left?`Noch ${left} ${left===1?"Kugel":"Kugeln"}.`:"Jetzt zum besten Geschenk, tippe auf den Stern ❤️";
+  if(!left){star.disabled=false;star.classList.add("on")}}
+const S='stroke="#173B2F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"',HZ=(x,y)=>`<path d="M${x} ${y+8}c-7-5-9-10-6-13 2-2 5-1 6 2 1-3 4-4 6-2 3 3 1 8-6 13z" fill="#D9586A"/>`;
+const ART={
+date:`<svg viewBox="0 0 120 90"><rect x="32" y="18" width="56" height="62" rx="6" fill="#FFFDF8" ${S}/><path d="M32 36V24a6 6 0 0 1 6-6h44a6 6 0 0 1 6 6v12z" fill="#A8323E" ${S}/><path d="M46 12v12M74 12v12" fill="none" ${S}/><g transform="translate(60 58) scale(1.9) translate(-60 -58)">${HZ(60,51)}</g><path d="M101 26l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z" fill="#E8B04B" ${S}/><path d="M16 52l1.5 4 4 1-3 2.5 1 4-3.5-2.5-3.5 2.5 1-4-3-2.5 4-1z" fill="#E8B04B" ${S}/></svg>`,
+fruehstueck:`<svg viewBox="0 0 120 90"><rect x="8" y="64" width="104" height="9" rx="4.5" fill="#C98A1E" ${S}/><path d="M24 38h28v15a11 11 0 0 1-11 11h-6a11 11 0 0 1-11-11z" fill="#FFFDF8" ${S}/><path d="M52 42a7 7 0 0 1 0 14" fill="none" ${S}/><path d="M33 31c-3-4 3-6 0-11M43 31c-3-4 3-6 0-11" fill="none" stroke="#A9BFB4" stroke-width="2.5" stroke-linecap="round"/><path d="M64 62c-2-12 10-20 20-20s22 8 20 20c-4-5-9-6-11-4-3-5-15-5-18 0-2-2-7-1-11 4z" fill="#E8B04B" ${S}/><path d="M77 50l3 8M91 50l-3 8" fill="none" ${S}/>${HZ(36,46)}</svg>`,
+film:`<svg viewBox="0 0 120 90"><circle cx="44" cy="26" r="9" fill="#FFF6E0" ${S}/><circle cx="60" cy="20" r="10" fill="#FFF6E0" ${S}/><circle cx="76" cy="26" r="9" fill="#FFF6E0" ${S}/><circle cx="52" cy="32" r="8" fill="#FFF6E0" ${S}/><circle cx="68" cy="32" r="8" fill="#FFF6E0" ${S}/><path d="M38 36h44l-6 48H44z" fill="#FFFDF8" ${S}/><path d="M48 36l3 48M60 36v48M72 36l-3 48" stroke="#A8323E" stroke-width="5"/><path d="M38 36h44l-6 48H44z" fill="none" ${S}/><path d="M98 18l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="#E8B04B" ${S}/>${HZ(18,46)}</svg>`,
+massage:`<svg viewBox="0 0 120 90"><ellipse cx="40" cy="74" rx="26" ry="8" fill="#6F8A7E" ${S}/><ellipse cx="40" cy="60" rx="20" ry="7" fill="#A9BFB4" ${S}/><ellipse cx="40" cy="48" rx="13" ry="5.5" fill="#DCE6E0" ${S}/><path d="M40 42c-8-10-2-20 10-22-2 10-4 16-10 22z" fill="#8DBE8A" ${S}/><rect x="80" y="48" width="20" height="34" rx="3" fill="#FFFDF8" ${S}/><path d="M90 48v-8" ${S}/><path d="M90 38c-5-6 0-12 0-16 4 5 6 11 0 16z" fill="#E8B04B" ${S}/>${HZ(84,58)}</svg>`};
+function show(h,p,g){nt.textContent=h;nb.textContent=p;const a=document.getElementById("ng");a.innerHTML=g?ART[g]:"";a.style.display=g?"block":"none";nt.closest(".note").classList.toggle("coupon",!!g);veil.classList.add("open");document.getElementById("close").focus()}
+function hide(){veil.classList.remove("open");(last||star).focus()}
+const lveil=document.getElementById("lveil"),env=document.getElementById("env"),paper=document.getElementById("paper"),hand=document.getElementById("hand");
+let timer;
+star.onclick=()=>{last=star;env.style.display="";paper.classList.remove("open");lveil.classList.add("open");env.focus()};
+env.onclick=()=>{env.style.display="none";paper.classList.add("open");write();document.getElementById("lclose").focus()};
+function write(){clearTimeout(timer);
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){hand.textContent=BRIEF;return}
+  let n=0;const cur='<span class="cur"></span>';
+  (function step(){n++;hand.textContent=BRIEF.slice(0,n);hand.insertAdjacentHTML("beforeend",cur);
+    if(n<BRIEF.length){const ch=BRIEF[n-1];timer=setTimeout(step,ch==="\n"?380:/[.,!?–]/.test(ch)?260:35+Math.random()*45)}
+    else hand.lastChild.remove()})()}
+function lhide(){clearTimeout(timer);lveil.classList.remove("open");star.focus()}
+document.getElementById("lclose").onclick=lhide;
+["h1","h2","h3","h4","h5"].forEach(c=>paper.insertAdjacentHTML("beforeend",`<svg class="heart ${c}" viewBox="0 0 100 95" aria-hidden="true"><path d="M50 86C24 66 7 47 13 28 19 11 41 10 50 31 58 10 81 8 87 26 93 45 76 66 50 86Z"/><path d="M49 82C27 64 13 47 17 31 22 16 40 17 51 34 60 15 78 14 83 28" style="opacity:.55;stroke-width:2.2"/></svg>`));
+hand.onclick=()=>{clearTimeout(timer);hand.textContent=BRIEF};
+lveil.onclick=e=>{if(e.target===lveil)lhide()};
+document.getElementById("close").onclick=hide;
+veil.onclick=e=>{if(e.target===veil)hide()};
+addEventListener("keydown",e=>{if(e.key==="Escape"){hide();if(lveil.classList.contains("open"))lhide()}});
+update();
+// Schnee
+const c=document.getElementById("snow"),x=c.getContext("2d");let f=[];
+function size(){c.width=innerWidth;c.height=innerHeight;f=Array.from({length:Math.min(90,innerWidth/10)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2.5+.8,s:Math.random()*.6+.3}))}
+size();addEventListener("resize",size);
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)(function loop(){
+  x.clearRect(0,0,c.width,c.height);x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--snow");x.globalAlpha=.7;
+  f.forEach(p=>{p.y+=p.s;p.x+=Math.sin(p.y/40)*.3;if(p.y>c.height){p.y=-5;p.x=Math.random()*c.width}
+    x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});requestAnimationFrame(loop)})();
+</script>
+</body>
+</html>
